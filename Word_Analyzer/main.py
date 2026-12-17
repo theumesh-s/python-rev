@@ -83,4 +83,22 @@ def main():
 
 
 if __name__ == "__main__":
+    '''
+    This statement ensures that the main() function runs only when the Python file is executed directly, not when it is imported into another file.
+    __name__ is a special variable that Python automatically creates for every module (Python file).
+
+    Its value depends on how the file is used.
+    How the file is used	     Value of __name__
+    Executed directly	         """__main__"""
+    Imported into another file	 Name of the module
+
+    Python automatically assigns "__main__" to __name__.
+
+    Therefore, the condition becomes:
+
+    The condition is True, so main() is executed.
+
+    __name__ == "__main__" essentially asks Python, "Is this the file being executed directly?"
+    '''
     main()
+
