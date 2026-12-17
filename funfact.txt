@@ -1,0 +1,41 @@
+Python does not have a dedicated multiline comment syntax.
+
+Triple quotes are actually used to create strings that span multiple lines.
+
+message = """
+Hello world.
+I am learning Python.
+This is a multiline string.
+"""
+
+print(message)
+
+How it works as comment? - 
+
+"""
+This looks like a multiline comment,
+but it is actually a string literal.
+"""
+
+Since this string is not assigned to a variable or used anywhere, it has no practical effect here. 
+This is why people sometimes use triple quotes as multiline comments, even though they technically aren't comments.
+
+Docstrings (Documentation Strings)
+When a string literal appears as the first statement inside a function, class or module, Python treats it as a docstring.
+
+def read_file(filepath):
+    """
+    Reads the contents of a file using UTF-8 encoding.
+    Returns the entire content as a string.
+    """
+    with open(filepath, "r", encoding="utf-8") as file:
+        return file.read()
+
+Unlike ordinary comments, docstrings are accessible during program execution.
+
+print(read_file.__doc__)
+
+Reads the contents of a file using UTF-8 encoding.
+Returns the entire content as a string.
+
+- Use raw docstrings (r"""...""" and r'''...''') where necessary to preserve backslashes such as \n, \b, and \w.
