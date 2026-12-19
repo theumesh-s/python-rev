@@ -2,6 +2,8 @@
 import os
 import shutil
 
+# os	Interact with the operating system, files, directories and paths
+# shutil	Perform higher-level file operations such as copying and moving files
 
 CATEGORIES = {
     "Images": [".jpg", ".jpeg", ".png", ".gif"],
@@ -19,6 +21,16 @@ def validate_directory(path):
 
 
 def get_files(path):
+    r"""
+    os.listdir(path) - Returns the names of everything immediately inside the directory, including files and folders.
+    
+    full_path = os.path.join(path, filename) - 
+    path = r"C:\Downloads"
+    filename = "photo.jpg"
+    C:\Downloads\photo.jpg
+    
+    We ignore sub-folders as os.path.isfile checks if its a file or not.
+    """
     files = []
 
     for filename in os.listdir(path):
@@ -31,6 +43,13 @@ def get_files(path):
 
 
 def get_extension(filename):
+    r'''
+    os.path.splitext() - Splits a path into two parts: the root and the extension.
+    os.path.splitext("photo.jpg")
+    Returns a tuple:
+    ('photo', '.jpg')
+    Then we choose index 1 - '.jpg', We use .tolower() to help with edge cases like .JPG
+    '''
     return os.path.splitext(filename)[1].lower()
 
 
@@ -43,6 +62,11 @@ def get_category(extension):
 
 
 def create_folder(path, category):
+    r'''
+    mkdir() vs makedirs() -
+    mkdir() - Creates one folder
+    makedirs() - Creates all necessary directories in the path.
+    '''
     folder_path = os.path.join(path, category)
 
     os.makedirs(folder_path, exist_ok=True)
